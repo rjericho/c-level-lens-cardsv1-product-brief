@@ -1,9 +1,8 @@
-,,,,,
-card_id,type,headline,body,Column 1,Column 2
-0,hook,Everyone is working hard,The business still feels heavier than it should.\n\nDeals move.\nDecisions get made.\nPeople stay busy.\n\nAnd yet — progress doesn’t compound.,,
-1,truth,This usually isn’t the problem,This usually isn’t a strategy problem.\nAnd it’s rarely a talent problem.\n\nMost businesses struggle because intent gets diluted as work moves through the organization.,,
-2,problem,Where the drag really lives,"The drag doesn’t live inside a single team.\n\nIt lives in the space between:\nfunctions\ndecisions\nincentives\nhandoffs\n\nNothing looks broken on its own.\nTogether, momentum leaks out.",,
-3,experience,What it feels like from the inside,"The same issues resurface in different forms.\nLeaders spend time translating, clarifying, and resolving between teams.\nGrowth pulls leadership deeper into reviews and oversight.\n\nThe business works — but never quite runs itself.",,
-4,product,What C-Level Lens™ does,"C-Level Lens™ reveals how strategy actually plays out across sales, operations, product, and finance.\n\nNot how it’s intended to work.\nNot how it’s described on paper.\n\nHow it really works.",,
-5,process,The visibility phase,"The work starts with visibility.\n\nOver ~30 days, we make clear:\nhow priorities are interpreted\nhow teams interact\nhow decisions are made or deferred\nwhere everyday behavior works against intended results\n\nNo fixing yet.\nJust clarity.",,
-6,outcome,What changes when you can see,"Friction becomes structural, not personal.\nLeaders see where their attention is compensating for system gaps.\nA short set of high-leverage changes becomes obvious.\n\nThe business feels lighter.\nNot because anyone worked harder —\nbut because the system stopped fighting itself.",,
+card_id,new_headline,new_body
+0,"Everyone is working hard\n","\nThe business still feels heavier than it should.\n\nDeals move.\nDecisions get made.\nPeople stay busy.\n\nAnd yet — progress doesn’t compound.",""
+1,"The problem isn't what it looks like","Strategy and people are rarely the limiting factors..\nMomentum breaks down when intent weakens as work passes from one part of the business to another."
+2,"Where the drag really lives","The drag doesn’t live inside a single team.\n\nIt lives in the space between:\n- functions\n- decisions\n- incentives\n- handoffs\n\nNothing looks broken on its own.\nTogether, momentum leaks out."
+3,"What it feels like from the inside","The same issues resurface in different forms.\nLeaders spend time translating, clarifying, and resolving between teams.\nGrowth pulls leadership deeper into reviews and oversight.\n\nThe business works — but never quite runs itself."
+4,"What C-Level Lens™ does","C-Level Lens™ reveals how strategy actually plays out across sales, operations, product, and finance.\n\nNot how it’s intended to work.\nNot how it’s described on paper.\n\nHow it really works."
+5,"The visibility phase","The work starts with visibility.\n\nOver ~30 days, we make clear:\n- how priorities are interpreted\n- how teams interact\n- how decisions are made or deferred\n- where everyday behavior works against intended results\n\nNo fixing yet.\nJust clarity."
+6,"What changes when you can see","Friction becomes structural, not personal.\nLeaders see where their attention is compensating for system gaps.\nA short set of high-leverage changes becomes obvious.\n\nThe business feels lighter.\nNot because anyone worked harder —\nbut because the system stopped fighting itself."

@@ -235,6 +235,11 @@
       margin: 0;
       max-width: 24ch;
     }
+    .card.hero p{
+      font-size: 20px;
+      line-height: 1.55;
+      max-width: 52ch;
+    }
 
     h2{
       font-size: clamp(22px, 2.6vw, 28px);
@@ -252,6 +257,36 @@
       line-height: 1.6;
       font-weight: 450;
     }
+     
+    /* 6-point Chicago-style star bullets */
+ul.star-list{
+  list-style: none;
+  padding-left: 1.6em;
+  margin: 0.35em 0 0;
+}
+
+ul.star-list li{
+  position: relative;
+  margin: 0.18em 0;
+}
+
+/* SVG 6-point star marker */
+ul.star-list li::before{
+  content: "";
+  position: absolute;
+  left: -1.4em;
+  top: 0.35em;
+
+  width: 0.72em;
+  height: 0.72em;
+
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.8;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon fill='rgba(0,0,0,0.78)' points='50,4 60,28 86,14 72,40 96,50 72,60 86,86 60,72 50,96 40,72 14,86 28,60 4,50 28,40 14,14 40,28'/%3E%3C/svg%3E");
+}
+
 
     .foot{
       padding: 50px 0 90px;
@@ -398,6 +433,63 @@
       });
       return node;
     }
+    function renderBodyNodes(bodyText){
+  const text = (bodyText || "").trim();
+  if (!text) return [];
+
+  const lines = text.split("\n");
+  const nodes = [];
+
+  let para = [];
+  let bullets = null;
+
+  function flushPara(){
+    if (!para.length) return;
+    const p = document.createElement("p");
+    p.textContent = para.join("\n");
+    nodes.push(p);
+    para = [];
+  }
+
+  function flushBullets(){
+    if (!bullets) return;
+    const ul = document.createElement("ul");
+    ul.className = "star-list";
+    for (const item of bullets){
+      const li = document.createElement("li");
+      li.textContent = item;
+      ul.appendChild(li);
+    }
+    nodes.push(ul);
+    bullets = null;
+  }
+
+  for (const raw of lines){
+    const line = raw.replace(/\r/g, "");
+
+    if (line.trim() === ""){
+      flushPara();
+      flushBullets();
+      continue;
+    }
+
+    if (line.startsWith("- ")){
+      flushPara();
+      if (!bullets) bullets = [];
+      bullets.push(line.slice(2).trim());
+      continue;
+    }
+
+    flushBullets();
+    para.push(line);
+  }
+
+  flushPara();
+  flushBullets();
+
+  return nodes;
+}
+
     function scrollStageToCenter(stage){
         const rect = stage.getBoundingClientRect();
         const top = window.scrollY + rect.top;
@@ -447,7 +539,8 @@
         if (id === 0) card.classList.add("hero");
       
         const panelKids = [ el("h2", {}, headline) ];
-        if (id !== 0 && body) panelKids.push(el("p", {}, body));
+        panelKids.push(...renderBodyNodes(body));
+
       
         card.appendChild(el("div", { class: "panel" }, panelKids));
         stage.appendChild(card);
@@ -456,44 +549,48 @@
 
 
         function render(cards){
-          const main = document.getElementById("cards");
-          main.innerHTML = "";
-        
-          const sorted = [...cards].sort((a,b) => Number(a.card_id) - Number(b.card_id));
-        
-          for (const c of sorted){
-            const id = Number(c.card_id);
-            main.appendChild(makeStageCard({
-              id,
-              headline: c.new_headline || "",
-              body: c.new_body || ""
-            }));
-          }
-        
-          buildProgress(sorted.length);
-        
-          // extra runway at the end so last card releases cleanly
-          main.appendChild(el("div", { style: "height: 40vh" }, ""));
-        }
-        function buildProgress(count){
-          const nav = document.getElementById("progress");
-          nav.innerHTML = "";
-        
-          for (let i = 0; i < count; i++){
-            const b = document.createElement("button");
-            b.type = "button";
-            b.setAttribute("aria-label", `Go to section ${i+1}`);
-        
-        b.addEventListener("click", () => {
-          const stages = document.querySelectorAll(".stage");
-          const stage = stages[i];
-          if (stage) scrollStageToCenter(stage);
-        });
+  const main = document.getElementById("cards");
+  main.innerHTML = "";
 
-        
-            nav.appendChild(b);
-          }
-        }
+  const unescapeNL = (s) => (s || "").replace(/\\n/g, "\n");
+
+  const sorted = [...cards].sort((a,b) => Number(a.card_id) - Number(b.card_id));
+
+  for (const c of sorted){
+    const id = Number(c.card_id);
+
+    main.appendChild(makeStageCard({
+      id,
+      headline: unescapeNL(c.new_headline),
+      body: unescapeNL(c.new_body)
+    }));
+  }
+
+  buildProgress(sorted.length);
+
+  // extra runway at the end so last card releases cleanly
+  main.appendChild(el("div", { style: "height: 40vh" }, ""));
+}
+
+function buildProgress(count){
+  const nav = document.getElementById("progress");
+  nav.innerHTML = "";
+
+  for (let i = 0; i < count; i++){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", `Go to section ${i+1}`);
+
+    b.addEventListener("click", () => {
+      const stages = document.querySelectorAll(".stage");
+      const stage = stages[i];
+      if (stage) scrollStageToCenter(stage);
+    });
+
+    nav.appendChild(b);
+  }
+}
+   
 function setupVisibilityObserver(){
   const stages = Array.from(document.querySelectorAll(".stage"));
   const dots = Array.from(document.querySelectorAll("#progress button"));
